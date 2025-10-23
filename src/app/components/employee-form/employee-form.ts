@@ -15,7 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute } from '@angular/router';
 import { Department, Employee, skillType } from '../../models/employee';
-import { EmployeeService } from '../../services/employee-service';
+import { EmployeeService, User } from '../../services/employee-service';
 
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -114,7 +114,7 @@ export class EmployeeForm {
   removeSkill(index: number) {
     // console.log(this.skills.value);
     // console.log('index: ', index);
-    // console.log(this.skills.at(index).value); 
+    // console.log(this.skills.at(index).value);
     this.skills.removeAt(index);
   }
 
@@ -124,23 +124,38 @@ export class EmployeeForm {
       return;
     }
 
-    if (this.employee?.id && this.employeeForm.valid) {
-      const skillArray = this.employeeForm.value.skills as skillType[];
-      const newSkills = skillArray.map((item: skillType) => item.skill.trim()) as string[];
+    if (this.employeeForm.valid) {
+      if (this.employee?.id) {
+        const skillArray = this.employeeForm.value.skills as skillType[];
+        const newSkills = skillArray.map((item: skillType) => item.skill.trim()) as string[];
 
-      const newEmployee = new Employee(
-        this.employee.id,
-        this.employeeForm.value.name!,
-        this.employeeForm.value.email!,
-        this.employeeForm.value.age!,
-        this.employeeForm.value.department as Department,
-        newSkills
-      );
+        const newEmployee = new Employee(
+          this.employee.id,
+          this.employeeForm.value.name!,
+          this.employeeForm.value.email!,
+          this.employeeForm.value.age!,
+          this.employeeForm.value.department as Department,
+          newSkills
+        );
 
-      this.employeeService.updateEmployeeById(this.employee.id, newEmployee);
-      this.openSnackBar(`Employee: ${newEmployee.name}, updated successfully`);
+        this.employeeService.updateEmployeeById(this.employee.id, newEmployee);
+        this.openSnackBar(`Employee: ${newEmployee.name}, updated successfully`);
+      } else {
+        const skillArray = this.employeeForm.value.skills as skillType[];
+        const newSkills = skillArray.map((item: skillType) => item.skill.trim()) as string[];
+
+        const newEmployee: User = {
+          name: this.employeeForm.value.name!,
+          email: this.employeeForm.value.email!,
+          age: this.employeeForm.value.age!,
+          skills: newSkills,
+          department: this.employeeForm.value.department as Department,
+        };
+
+        this.employeeService.createNewEmployee(newEmployee);
+        this.openSnackBar(`Employee: ${newEmployee.name}, created successfully`);
+      }
     }
-
     // console.log(this.employeeForm.value);
 
     // console.log(this.skills.at(0).get('skill')?.dirty);

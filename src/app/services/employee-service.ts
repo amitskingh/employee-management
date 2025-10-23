@@ -4,7 +4,7 @@ import { AfterViewInit, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-interface User {
+export interface User {
   name: string;
   email: string;
   age: number;
@@ -148,7 +148,7 @@ export class EmployeeService implements AfterViewInit {
 
   // PUT (Create)
   createNewEmployee(newEmployee: User): Observable<Employee> | Employee | undefined {
-    // this.employeeList.push({ ...newEmployee, id: (this.employeeList.length + 1).toString() });
+    this.employeeList.push({ ...newEmployee, id: (this.employeeList.length + 1).toString() });
     return this.employeeList[this.employeeList.length - 1];
   }
 

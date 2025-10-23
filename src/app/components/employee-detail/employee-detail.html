@@ -6,11 +6,11 @@
   </mat-card-header>
   <mat-card-content>
     <mat-list role="list">
-      <mat-list-item role="listitem">Name: {{ employee.name }}</mat-list-item>
+      <mat-list-item role="listitem">Name: {{ employee.name | titlecase}}</mat-list-item>
       <mat-divider></mat-divider>
       <mat-list-item role="listitem">Age: {{ employee.age }}</mat-list-item>
       <mat-divider></mat-divider>
-      <mat-list-item role="listitem">Departement: {{ employee.department }}</mat-list-item>
+      <mat-list-item role="listitem">Departement: {{ employee.department | titlecase}}</mat-list-item>
       <mat-divider></mat-divider>
       <mat-list-item role="listitem">Email: {{ employee.email }}</mat-list-item>
       <mat-divider></mat-divider>
@@ -19,7 +19,7 @@
       <div class="chip-container">
         <mat-chip-set>
           @for (skill of employee.skills; track $index) {
-          <mat-chip>{{ skill }}</mat-chip>
+          <mat-chip>{{ skill | titlecase}}</mat-chip>
           }@empty {
           <mat-chip>No Skills</mat-chip>
           }

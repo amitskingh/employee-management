@@ -7,10 +7,11 @@ import { MatChipsModule } from '@angular/material/chips';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { EmployeeService } from '../../services/employee-service';
 import { Employee } from '../../models/employee';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-employee-detail',
-  imports: [RouterLink, MatCardModule, MatButtonModule, MatIcon, MatListModule, MatChipsModule],
+  imports: [RouterLink, MatCardModule, MatButtonModule, MatIcon, MatListModule, MatChipsModule, TitleCasePipe],
   templateUrl: './employee-detail.html',
   styleUrl: './employee-detail.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
